@@ -1,8 +1,8 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbit-community/vscode"
 
 import {
-  "moonbitlang/async/js_async",
+  "moonbitlang/core/async/js_async",
 }
 
 // Values
@@ -183,6 +183,7 @@ pub struct CodeActionContext {
 }
 pub fn CodeActionContext::new(CodeActionTriggerKind, Array[Diagnostic], only? : CodeActionKind) -> Self
 
+#derive(Eq)
 pub(all) enum CodeActionKind {
   Empty
   QuickFix
@@ -196,7 +197,7 @@ pub(all) enum CodeActionKind {
   SourceFixAll
   Notebook
   Custom(String)
-} derive(Eq)
+}
 pub fn CodeActionKind::append(Self, String) -> Self
 pub fn CodeActionKind::contains(Self, Self) -> Bool
 pub fn CodeActionKind::equal(Self, Self) -> Bool
@@ -209,10 +210,11 @@ pub struct CodeActionProviderMetadata {
 }
 pub fn CodeActionProviderMetadata::new(provided_kinds? : Array[CodeActionKind]) -> Self
 
+#derive(Eq)
 pub(all) enum CodeActionTriggerKind {
   Invoke
   Automatic
-} derive(Eq)
+}
 pub fn CodeActionTriggerKind::equal(Self, Self) -> Bool
 pub fn CodeActionTriggerKind::not_equal(Self, Self) -> Bool
 
@@ -260,12 +262,13 @@ pub type ColorTheme
 pub fn ColorTheme::kind(Self) -> ColorThemeKind
 pub fn ColorTheme::new(ColorThemeKind) -> Self
 
+#derive(Eq)
 pub(all) enum ColorThemeKind {
   Light
   Dark
   HighContrast
   HighContrastLight
-} derive(Eq)
+}
 pub fn ColorThemeKind::equal(Self, Self) -> Bool
 pub fn ColorThemeKind::not_equal(Self, Self) -> Bool
 
@@ -324,10 +327,11 @@ pub fn CommentController::set_options(Self, CommentOptions) -> Unit
 pub fn CommentController::set_reaction_handler(Self, async (Comment, CommentReaction) -> Unit) -> Unit
 pub impl AsDisposable for CommentController
 
+#derive(Eq)
 pub(all) enum CommentMode {
   Editing
   Preview
-} derive(Eq)
+}
 pub fn CommentMode::equal(Self, Self) -> Bool
 pub fn CommentMode::not_equal(Self, Self) -> Bool
 
@@ -379,17 +383,19 @@ pub(all) enum CommentThreadCanReply {
   Author(CommentAuthorInformation)
 }
 
+#derive(Eq)
 pub(all) enum CommentThreadCollapsibleState {
   Collapsed
   Expanded
-} derive(Eq)
+}
 pub fn CommentThreadCollapsibleState::equal(Self, Self) -> Bool
 pub fn CommentThreadCollapsibleState::not_equal(Self, Self) -> Bool
 
+#derive(Eq)
 pub(all) enum CommentThreadState {
   Unresolved
   Resolved
-} derive(Eq)
+}
 pub fn CommentThreadState::equal(Self, Self) -> Bool
 pub fn CommentThreadState::not_equal(Self, Self) -> Bool
 
@@ -425,6 +431,7 @@ pub fn CompletionItem::set_documentation(Self, MarkdownStringValue) -> Unit
 pub fn CompletionItem::set_insert_text(Self, StringOrSnippetString) -> Unit
 pub fn CompletionItem::set_kind(Self, CompletionItemKind) -> Unit
 
+#derive(Eq)
 pub(all) enum CompletionItemKind {
   Text
   Method
@@ -453,7 +460,7 @@ pub(all) enum CompletionItemKind {
   TypeParameter
   User
   Issue
-} derive(Eq)
+}
 pub fn CompletionItemKind::equal(Self, Self) -> Bool
 pub fn CompletionItemKind::not_equal(Self, Self) -> Bool
 
@@ -469,9 +476,10 @@ pub(all) enum CompletionItemLabelValue {
   Label(CompletionItemLabel)
 }
 
+#derive(Eq)
 pub(all) enum CompletionItemTag {
   Deprecated
-} derive(Eq)
+}
 pub fn CompletionItemTag::equal(Self, Self) -> Bool
 pub fn CompletionItemTag::not_equal(Self, Self) -> Bool
 
@@ -481,11 +489,12 @@ pub fn[T] CompletionList::items(Self[T]) -> Array[T]
 pub fn CompletionList::new(Array[CompletionItem], is_incomplete? : Bool) -> Self[CompletionItem]
 pub fn[T] CompletionList::set_is_incomplete(Self[T], Bool) -> Unit
 
+#derive(Eq)
 pub(all) enum CompletionTriggerKind {
   Invoke
   TriggerCharacter
   TriggerForIncompleteCompletions
-} derive(Eq)
+}
 pub fn CompletionTriggerKind::equal(Self, Self) -> Bool
 pub fn CompletionTriggerKind::not_equal(Self, Self) -> Bool
 
@@ -525,11 +534,12 @@ pub(all) enum ConfigurationScope {
   Global
 }
 
+#derive(Eq)
 pub(all) enum ConfigurationTarget {
   Global
   Workspace
   WorkspaceFolder
-} derive(Eq)
+}
 pub fn ConfigurationTarget::equal(Self, Self) -> Bool
 pub fn ConfigurationTarget::not_equal(Self, Self) -> Bool
 
@@ -629,10 +639,11 @@ pub type DebugConsole
 pub fn DebugConsole::append(Self, String) -> Unit
 pub fn DebugConsole::append_line(Self, String) -> Unit
 
+#derive(Eq)
 pub(all) enum DebugConsoleMode {
   Separate
   MergeWithParent
-} derive(Eq)
+}
 pub fn DebugConsoleMode::equal(Self, Self) -> Bool
 pub fn DebugConsoleMode::not_equal(Self, Self) -> Bool
 
@@ -708,12 +719,13 @@ pub fn DecorationInstanceRenderOptions::new(before? : ThemableDecorationAttachme
 pub type DecorationOptions
 pub fn DecorationOptions::new(Range, hover_message? : HoverMessage, render_options? : DecorationInstanceRenderOptions) -> Self
 
+#derive(Eq)
 pub(all) enum DecorationRangeBehavior {
   OpenOpen
   ClosedClosed
   OpenClosed
   ClosedOpen
-} derive(Eq)
+}
 pub fn DecorationRangeBehavior::equal(Self, Self) -> Bool
 pub fn DecorationRangeBehavior::not_equal(Self, Self) -> Bool
 
@@ -789,19 +801,21 @@ pub fn DiagnosticRelatedInformation::new(Location, String) -> Self
 pub fn DiagnosticRelatedInformation::set_location(Self, Location) -> Unit
 pub fn DiagnosticRelatedInformation::set_message(Self, String) -> Unit
 
+#derive(Eq)
 pub(all) enum DiagnosticSeverity {
   Error
   Warning
   Information
   Hint
-} derive(Eq)
+}
 pub fn DiagnosticSeverity::equal(Self, Self) -> Bool
 pub fn DiagnosticSeverity::not_equal(Self, Self) -> Bool
 
+#derive(Eq)
 pub(all) enum DiagnosticTag {
   Unnecessary
   Deprecated
-} derive(Eq)
+}
 pub fn DiagnosticTag::equal(Self, Self) -> Bool
 pub fn DiagnosticTag::not_equal(Self, Self) -> Bool
 
@@ -864,11 +878,12 @@ pub fn DocumentHighlight::range(Self) -> Range
 pub fn DocumentHighlight::set_kind(Self, DocumentHighlightKind) -> Unit
 pub fn DocumentHighlight::set_range(Self, Range) -> Unit
 
+#derive(Eq)
 pub(all) enum DocumentHighlightKind {
   Text
   Read
   Write
-} derive(Eq)
+}
 pub fn DocumentHighlightKind::equal(Self, Self) -> Bool
 pub fn DocumentHighlightKind::not_equal(Self, Self) -> Bool
 
@@ -903,10 +918,11 @@ pub struct DocumentPasteProviderMetadata {
 }
 pub fn DocumentPasteProviderMetadata::new(Array[DocumentDropOrPasteEditKind], copy_mime_types? : Array[String], paste_mime_types? : Array[String]) -> Self
 
+#derive(Eq)
 pub(all) enum DocumentPasteTriggerKind {
   Automatic
   PasteAs
-} derive(Eq)
+}
 pub fn DocumentPasteTriggerKind::equal(Self, Self) -> Bool
 pub fn DocumentPasteTriggerKind::not_equal(Self, Self) -> Bool
 
@@ -931,10 +947,11 @@ pub(all) struct DocumentSymbolProviderMetadata {
 }
 pub fn DocumentSymbolProviderMetadata::new(label? : String) -> Self
 
+#derive(Eq)
 pub(all) enum EndOfLine {
   LF
   CRLF
-} derive(Eq)
+}
 pub fn EndOfLine::equal(Self, Self) -> Bool
 pub fn EndOfLine::not_equal(Self, Self) -> Bool
 
@@ -964,11 +981,12 @@ pub(all) struct EnvironmentVariableMutatorOptions {
 }
 pub fn EnvironmentVariableMutatorOptions::new(apply_at_process_creation? : Bool, apply_at_shell_integration? : Bool) -> Self
 
+#derive(Eq)
 pub(all) enum EnvironmentVariableMutatorType {
   Replace
   Append
   Prepend
-} derive(Eq)
+}
 pub fn EnvironmentVariableMutatorType::equal(Self, Self) -> Bool
 pub fn EnvironmentVariableMutatorType::not_equal(Self, Self) -> Bool
 
@@ -1011,18 +1029,20 @@ pub fn ExtensionContext::secrets(Self) -> SecretStorage
 pub fn[T : AsDisposable] ExtensionContext::subscribe(Self, T) -> Unit
 pub fn ExtensionContext::workspace_state(Self) -> Memento
 
+#derive(Eq)
 pub(all) enum ExtensionKind {
   UI
   Workspace
-} derive(Eq)
+}
 pub fn ExtensionKind::equal(Self, Self) -> Bool
 pub fn ExtensionKind::not_equal(Self, Self) -> Bool
 
+#derive(Eq)
 pub(all) enum ExtensionMode {
   Production
   Development
   Test
-} derive(Eq)
+}
 pub fn ExtensionMode::equal(Self, Self) -> Bool
 pub fn ExtensionMode::not_equal(Self, Self) -> Bool
 
@@ -1035,11 +1055,12 @@ pub struct FileChangeEvent {
 }
 pub fn FileChangeEvent::new(Uri, FileChangeType) -> Self
 
+#derive(Eq)
 pub(all) enum FileChangeType {
   Created
   Changed
   Deleted
-} derive(Eq)
+}
 pub fn FileChangeType::equal(Self, Self) -> Bool
 pub fn FileChangeType::not_equal(Self, Self) -> Bool
 
@@ -1077,9 +1098,10 @@ pub struct FileDeleteEvent {
 }
 pub fn FileDeleteEvent::new(Array[Uri]) -> Self
 
+#derive(Eq)
 pub(all) enum FilePermission {
   Readonly
-} derive(Eq)
+}
 pub fn FilePermission::equal(Self, Self) -> Bool
 pub fn FilePermission::not_equal(Self, Self) -> Bool
 
@@ -1135,12 +1157,13 @@ pub fn FileSystemWatcher::on_did_create(Self) -> Event[Uri]
 pub fn FileSystemWatcher::on_did_delete(Self) -> Event[Uri]
 pub impl AsDisposable for FileSystemWatcher
 
+#derive(Eq)
 pub(all) enum FileType {
   Unknown
   File
   Directory
   SymbolicLink
-} derive(Eq)
+}
 pub fn FileType::equal(Self, Self) -> Bool
 pub fn FileType::not_equal(Self, Self) -> Bool
 
@@ -1180,11 +1203,12 @@ pub fn FoldingRange::set_kind(Self, FoldingRangeKind) -> Unit
 pub fn FoldingRange::set_start(Self, Int32) -> Unit
 pub fn FoldingRange::start(Self) -> Int32
 
+#derive(Eq)
 pub(all) enum FoldingRangeKind {
   Comment
   Imports
   Region
-} derive(Eq)
+}
 pub fn FoldingRangeKind::equal(Self, Self) -> Bool
 pub fn FoldingRangeKind::not_equal(Self, Self) -> Bool
 
@@ -1259,10 +1283,11 @@ pub fn InlayHint::position(Self) -> Position
 pub fn InlayHint::set_kind(Self, InlayHintKind) -> Unit
 pub fn InlayHint::set_label(Self, InlayHintLabelValue) -> Unit
 
+#derive(Eq)
 pub(all) enum InlayHintKind {
   Type
   Parameter
-} derive(Eq)
+}
 pub fn InlayHintKind::equal(Self, Self) -> Bool
 pub fn InlayHintKind::not_equal(Self, Self) -> Bool
 
@@ -1291,10 +1316,11 @@ pub type InlineCompletionList
 pub fn InlineCompletionList::items(Self) -> Array[InlineCompletionItem]
 pub fn InlineCompletionList::new(Array[InlineCompletionItem]) -> Self
 
+#derive(Eq)
 pub(all) enum InlineCompletionTriggerKind {
   Invoke
   Automatic
-} derive(Eq)
+}
 pub fn InlineCompletionTriggerKind::equal(Self, Self) -> Bool
 pub fn InlineCompletionTriggerKind::not_equal(Self, Self) -> Bool
 
@@ -1401,11 +1427,12 @@ pub(all) enum InputBoxValidationResult {
   Message(InputBoxValidationMessage)
 }
 
+#derive(Eq)
 pub(all) enum InputBoxValidationSeverity {
   Info
   Warning
   Error
-} derive(Eq)
+}
 pub fn InputBoxValidationSeverity::equal(Self, Self) -> Bool
 pub fn InputBoxValidationSeverity::not_equal(Self, Self) -> Bool
 
@@ -1431,11 +1458,12 @@ pub fn LanguageStatusItem::severity(Self) -> LanguageStatusSeverity
 pub fn LanguageStatusItem::text(Self) -> String
 pub impl AsDisposable for LanguageStatusItem
 
+#derive(Eq)
 pub(all) enum LanguageStatusSeverity {
   Information
   Warning
   Error
-} derive(Eq)
+}
 pub fn LanguageStatusSeverity::equal(Self, Self) -> Bool
 pub fn LanguageStatusSeverity::not_equal(Self, Self) -> Bool
 
@@ -1460,6 +1488,7 @@ pub(all) struct LocationLink {
 }
 pub fn LocationLink::new(Uri, Range, target_selection_range? : Range, origin_selection_range? : Range) -> Self
 
+#derive(Eq)
 pub(all) enum LogLevel {
   Off
   Trace
@@ -1467,7 +1496,7 @@ pub(all) enum LogLevel {
   Info
   Warning
   Error
-} derive(Eq)
+}
 pub fn LogLevel::equal(Self, Self) -> Bool
 pub fn LogLevel::not_equal(Self, Self) -> Bool
 
@@ -1584,10 +1613,11 @@ pub struct NotebookCellExecutionTiming {
 }
 pub fn NotebookCellExecutionTiming::new(Int32, Int32) -> Self
 
+#derive(Eq)
 pub(all) enum NotebookCellKind {
   Markup
   Code
-} derive(Eq)
+}
 pub fn NotebookCellKind::equal(Self, Self) -> Bool
 pub fn NotebookCellKind::not_equal(Self, Self) -> Bool
 
@@ -1707,12 +1737,13 @@ pub fn NotebookEditor::set_selections(Self, Array[NotebookRange]) -> Unit
 pub fn NotebookEditor::view_column(Self) -> ViewColumn?
 pub fn NotebookEditor::visible_ranges(Self) -> Array[NotebookRange]
 
+#derive(Eq)
 pub(all) enum NotebookEditorRevealType {
   Default
   InCenter
   InCenterIfOutsideViewport
   AtTop
-} derive(Eq)
+}
 pub fn NotebookEditorRevealType::equal(Self, Self) -> Bool
 pub fn NotebookEditorRevealType::not_equal(Self, Self) -> Bool
 
@@ -1761,12 +1792,13 @@ pub fn OutputChannel::replace(Self, String) -> Unit
 pub fn OutputChannel::show(Self, preserve_focus? : Bool) -> Unit
 pub impl AsDisposable for OutputChannel
 
+#derive(Eq)
 pub(all) enum OverviewRulerLane {
   Left
   Center
   Right
   Full
-} derive(Eq)
+}
 pub fn OverviewRulerLane::equal(Self, Self) -> Bool
 pub fn OverviewRulerLane::not_equal(Self, Self) -> Bool
 
@@ -1814,11 +1846,12 @@ pub fn ProcessExecutionOptions::new(cwd? : String, env? : Array[(String, String)
 pub type Progress[T]
 pub fn[T] Progress::report(Self[T], T) -> Unit
 
+#derive(Eq)
 pub(all) enum ProgressLocation {
   SourceControl
   Window
   Notification
-} derive(Eq)
+}
 pub fn ProgressLocation::equal(Self, Self) -> Bool
 pub fn ProgressLocation::not_equal(Self, Self) -> Bool
 
@@ -2101,11 +2134,12 @@ pub(all) struct ShellQuotedString {
 }
 pub fn ShellQuotedString::new(String, ShellQuoting) -> Self
 
+#derive(Eq)
 pub(all) enum ShellQuoting {
   Escape
   Strong
   Weak
-} derive(Eq)
+}
 pub fn ShellQuoting::equal(Self, Self) -> Bool
 pub fn ShellQuoting::not_equal(Self, Self) -> Bool
 
@@ -2144,11 +2178,12 @@ pub struct SignatureHelpProviderMetadata {
 }
 pub fn SignatureHelpProviderMetadata::new(Array[String], retrigger_characters? : Array[String]) -> Self
 
+#derive(Eq)
 pub(all) enum SignatureHelpTriggerKind {
   Invoke
   TriggerCharacter
   ContentChange
-} derive(Eq)
+}
 pub fn SignatureHelpTriggerKind::equal(Self, Self) -> Bool
 pub fn SignatureHelpTriggerKind::not_equal(Self, Self) -> Bool
 
@@ -2314,6 +2349,7 @@ pub type SymbolInformation
 pub fn SymbolInformation::from_range(String, SymbolKind, Range, uri? : Uri, container_name? : String) -> Self
 pub fn SymbolInformation::new(String, SymbolKind, String, Location) -> Self
 
+#derive(Eq)
 pub(all) enum SymbolKind {
   File
   Module
@@ -2341,13 +2377,14 @@ pub(all) enum SymbolKind {
   Event
   Operator
   TypeParameter
-} derive(Eq)
+}
 pub fn SymbolKind::equal(Self, Self) -> Bool
 pub fn SymbolKind::not_equal(Self, Self) -> Bool
 
+#derive(Eq)
 pub(all) enum SymbolTag {
   Deprecated
-} derive(Eq)
+}
 pub fn SymbolTag::equal(Self, Self) -> Bool
 pub fn SymbolTag::not_equal(Self, Self) -> Bool
 
@@ -2498,11 +2535,12 @@ pub fn TaskGroup::is_default(Self) -> Bool?
 pub fn TaskGroup::rebuild() -> Self
 pub fn TaskGroup::test_group() -> Self
 
+#derive(Eq)
 pub(all) enum TaskPanelKind {
   Shared
   Dedicated
   New
-} derive(Eq)
+}
 pub fn TaskPanelKind::equal(Self, Self) -> Bool
 pub fn TaskPanelKind::not_equal(Self, Self) -> Bool
 
@@ -2529,11 +2567,12 @@ pub struct TaskProcessStartEvent {
 }
 pub fn TaskProcessStartEvent::new(TaskExecution, Int32) -> Self
 
+#derive(Eq)
 pub(all) enum TaskRevealKind {
   Always
   Silent
   Never
-} derive(Eq)
+}
 pub fn TaskRevealKind::equal(Self, Self) -> Bool
 pub fn TaskRevealKind::not_equal(Self, Self) -> Bool
 
@@ -2542,10 +2581,11 @@ pub(all) enum TaskScope {
   WorkspaceFolderScope(WorkspaceFolder)
 }
 
+#derive(Eq)
 pub(all) enum TaskScopeKind {
   Global
   Workspace
-} derive(Eq)
+}
 pub fn TaskScopeKind::equal(Self, Self) -> Bool
 pub fn TaskScopeKind::not_equal(Self, Self) -> Bool
 
@@ -2614,13 +2654,14 @@ pub(all) struct TerminalEditorLocationOptions {
 }
 pub fn TerminalEditorLocationOptions::new(ViewColumn, preserve_focus? : Bool) -> Self
 
+#derive(Eq)
 pub(all) enum TerminalExitReason {
   Unknown
   Shutdown
   Process
   User
   Extension
-} derive(Eq)
+}
 pub fn TerminalExitReason::equal(Self, Self) -> Bool
 pub fn TerminalExitReason::not_equal(Self, Self) -> Bool
 
@@ -2644,10 +2685,11 @@ pub(all) struct TerminalLinkContext {
 }
 pub fn TerminalLinkContext::new(String, Terminal) -> Self
 
+#derive(Eq)
 pub(all) enum TerminalLocation {
   Panel
   Editor
-} derive(Eq)
+}
 pub fn TerminalLocation::equal(Self, Self) -> Bool
 pub fn TerminalLocation::not_equal(Self, Self) -> Bool
 
@@ -2677,11 +2719,12 @@ pub struct TerminalShellExecutionCommandLine {
 }
 pub fn TerminalShellExecutionCommandLine::new(String, Bool, TerminalShellExecutionCommandLineConfidence) -> Self
 
+#derive(Eq)
 pub(all) enum TerminalShellExecutionCommandLineConfidence {
   Low
   Medium
   High
-} derive(Eq)
+}
 pub fn TerminalShellExecutionCommandLineConfidence::equal(Self, Self) -> Bool
 pub fn TerminalShellExecutionCommandLineConfidence::not_equal(Self, Self) -> Bool
 
@@ -2752,10 +2795,11 @@ pub struct TextDocumentChangeEvent {
 }
 pub fn TextDocumentChangeEvent::new(TextDocument, Array[TextDocumentContentChangeEvent], reason? : TextDocumentChangeReason) -> Self
 
+#derive(Eq)
 pub(all) enum TextDocumentChangeReason {
   Undo
   Redo
-} derive(Eq)
+}
 pub fn TextDocumentChangeReason::equal(Self, Self) -> Bool
 pub fn TextDocumentChangeReason::not_equal(Self, Self) -> Bool
 
@@ -2767,11 +2811,12 @@ pub struct TextDocumentContentChangeEvent {
 }
 pub fn TextDocumentContentChangeEvent::new(Range, Int32, Int32, String) -> Self
 
+#derive(Eq)
 pub(all) enum TextDocumentSaveReason {
   Manual
   AfterDelay
   FocusOut
-} derive(Eq)
+}
 pub fn TextDocumentSaveReason::equal(Self, Self) -> Bool
 pub fn TextDocumentSaveReason::not_equal(Self, Self) -> Bool
 
@@ -2823,6 +2868,7 @@ pub fn TextEditor::show(Self, column? : ViewColumn) -> Unit
 pub fn TextEditor::view_column(Self) -> ViewColumn?
 pub fn TextEditor::visible_ranges(Self) -> Array[Range]
 
+#derive(Eq)
 pub(all) enum TextEditorCursorStyle {
   Line
   Block
@@ -2830,7 +2876,7 @@ pub(all) enum TextEditorCursorStyle {
   LineThin
   BlockOutline
   UnderlineThin
-} derive(Eq)
+}
 pub fn TextEditorCursorStyle::equal(Self, Self) -> Bool
 pub fn TextEditorCursorStyle::not_equal(Self, Self) -> Bool
 
@@ -2863,12 +2909,13 @@ pub struct TextEditorInsertSnippetOptions {
 }
 pub fn TextEditorInsertSnippetOptions::new(undo_stop_before? : Bool, undo_stop_after? : Bool, keep_whitespace? : Bool) -> Self
 
+#derive(Eq)
 pub(all) enum TextEditorLineNumbersStyle {
   Off
   On
   Relative
   Interval
-} derive(Eq)
+}
 pub fn TextEditorLineNumbersStyle::equal(Self, Self) -> Bool
 pub fn TextEditorLineNumbersStyle::not_equal(Self, Self) -> Bool
 
@@ -2887,12 +2934,13 @@ pub struct TextEditorOptionsChangeEvent {
 }
 pub fn TextEditorOptionsChangeEvent::new(TextEditor, TextEditorOptions) -> Self
 
+#derive(Eq)
 pub(all) enum TextEditorRevealType {
   Default
   InCenter
   InCenterIfOutsideViewport
   AtTop
-} derive(Eq)
+}
 pub fn TextEditorRevealType::equal(Self, Self) -> Bool
 pub fn TextEditorRevealType::not_equal(Self, Self) -> Bool
 
@@ -2903,11 +2951,12 @@ pub struct TextEditorSelectionChangeEvent {
 }
 pub fn TextEditorSelectionChangeEvent::new(TextEditor, Array[Selection], kind? : TextEditorSelectionChangeKind) -> Self
 
+#derive(Eq)
 pub(all) enum TextEditorSelectionChangeKind {
   Keyboard
   Mouse
   Command
-} derive(Eq)
+}
 pub fn TextEditorSelectionChangeKind::equal(Self, Self) -> Bool
 pub fn TextEditorSelectionChangeKind::not_equal(Self, Self) -> Bool
 
@@ -3031,10 +3080,11 @@ pub struct TreeItemCheckbox {
 }
 pub fn TreeItemCheckbox::new(TreeItemCheckboxState, tooltip? : String, accessibility_information? : AccessibilityInformation) -> Self
 
+#derive(Eq)
 pub(all) enum TreeItemCheckboxState {
   Unchecked
   Checked
-} derive(Eq)
+}
 pub fn TreeItemCheckboxState::equal(Self, Self) -> Bool
 pub fn TreeItemCheckboxState::not_equal(Self, Self) -> Bool
 
@@ -3043,11 +3093,12 @@ pub(all) enum TreeItemCheckboxValue {
   Checkbox(TreeItemCheckbox)
 }
 
+#derive(Eq)
 pub(all) enum TreeItemCollapsibleState {
   None
   Collapsed
   Expanded
-} derive(Eq)
+}
 pub fn TreeItemCollapsibleState::equal(Self, Self) -> Bool
 pub fn TreeItemCollapsibleState::not_equal(Self, Self) -> Bool
 
@@ -3115,10 +3166,11 @@ pub fn TypeHierarchyItem::range(Self) -> Range
 pub fn TypeHierarchyItem::selection_range(Self) -> Range
 pub fn TypeHierarchyItem::uri(Self) -> Uri
 
+#derive(Eq)
 pub(all) enum UIKind {
   Desktop
   Web
-} derive(Eq)
+}
 pub fn UIKind::equal(Self, Self) -> Bool
 pub fn UIKind::not_equal(Self, Self) -> Bool
 
@@ -3152,6 +3204,7 @@ pub struct ViewBadge {
 }
 pub fn ViewBadge::new(Int32, String) -> Self
 
+#derive(Eq)
 pub(all) enum ViewColumn {
   Active
   Beside
@@ -3165,7 +3218,7 @@ pub(all) enum ViewColumn {
   Eight
   Nine
   Custom(Int32)
-} derive(Eq)
+}
 pub fn ViewColumn::equal(Self, Self) -> Bool
 pub fn ViewColumn::not_equal(Self, Self) -> Bool
 

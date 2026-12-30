@@ -1,5 +1,5 @@
 import {
-  "moonbitlang/async",
+  "moonbitlang/core/async",
   "moonbit-community/vscode/commands",
   "moonbit-community/vscode/window",
   "moonbit-community/vscode",
